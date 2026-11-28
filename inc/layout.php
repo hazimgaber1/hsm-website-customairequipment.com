@@ -240,6 +240,7 @@ function page_foot(bool $cta = true): void
     </ul>
   </div>
 </footer>
+<script src="<?= e(asset('js/hsm-lightbox.js')) ?>" defer></script>
 <script src="<?= e(asset('js/site.js')) ?>" defer></script>
 </body>
 </html>
