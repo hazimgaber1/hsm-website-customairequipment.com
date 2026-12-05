@@ -1,7 +1,30 @@
 <?php
 require __DIR__ . '/inc/pages.php';
-text_page(['title' => 'Terms of sale', 'description' => 'Terms of sale for Custom Air Equipment products.', 'path' => 'terms', 'crumbs' => [['Terms of sale', 'terms']]],
-  'terms', 'Terms of sale',
-  '<p class="lede">Each quotation states the terms that apply to that order, including pricing, payment, shipping, warranty and limitations of liability. Those terms govern the sale.</p>
-   <p>For a copy of our standard terms of sale, email <a href="mailto:' . e(setting('email')) . '">' . e(setting('email')) . '</a>.</p>
-   <h2>Website content</h2><p>Information on this website, including the 3D designer, savings calculator and guides, is general and preliminary. It is not an engineered selection and should not be used for construction.</p>');
+text_page(['title' => 'Terms of Use', 'description' => 'The terms that apply when you use the Custom Air Equipment website.', 'path' => 'terms', 'crumbs' => [['Terms of Use', 'terms']]],
+  'Legal', 'Terms of Use', <<<'HTML'
+
+<style>.hsm-legal{max-width:820px;margin:0 auto;padding:40px 20px 56px;line-height:1.65}.hsm-legal h1{margin:0 0 .3em}.hsm-legal h2{margin:1.8em 0 .5em;font-size:1.25em}.hsm-legal .legal-meta{opacity:.75;font-size:.95em;margin-bottom:1.5em}.hsm-legal ul{padding-left:1.3em}.hsm-legal li{margin:.3em 0}</style>
+<article class="hsm-legal">
+<p class="legal-meta">Effective December 4, 2026</p>
+<p>These terms govern your use of customairequipment.com (the "site"), which provides custom air handling units, fan arrays, coils and industrial fans built to order. The site is operated by HSMG Services &amp; Consulting Inc., based in Edmonton, Alberta, Canada ("Custom Air Equipment", "we", "us"). By using the site you agree to these terms and to our <a href="privacy">Privacy Policy</a>. If you do not agree, please do not use the site.</p>
+<h2>Using the site</h2><p>You may use the site for lawful purposes and in line with these terms. You agree not to:</p><ul>
+<li>break any law, or infringe anyone's rights, including privacy and intellectual property rights;</li>
+<li>try to get unauthorized access to the site, other accounts or our systems, or interfere with the site's security or operation;</li>
+<li>upload or send viruses, malware, spam or harmful content;</li>
+<li>scrape, copy or harvest content or data from the site in bulk, or use automated tools that put an unreasonable load on it, without our written permission;</li>
+<li>impersonate anyone or give false information.</li></ul>
+<h2>Accounts</h2><p>If you create an account, you must give accurate information and keep your password safe. You are responsible for everything done with your account. Tell us right away if you think someone else has used it. We may suspend or close an account that breaks these terms or is used to harm the site or others. You can close your account at any time.</p>
+<h2>Your content</h2><p>You keep ownership of content you upload or submit. You give us a non-exclusive licence to store, copy, process and display it only as needed to run the site and provide the service to you. You confirm that you have the right to share it and that it does not break any law or anyone's rights. We may remove content that breaks these terms.</p>
+<h2>Quotes, orders and services</h2><p>Requests sent through the site are enquiries only. A quote is valid only when we send it to you in writing, for the period it states. Any work, supply or sale is governed by the written quote, contract or order confirmation agreed between you and us, and its terms take priority over these terms.</p>
+<h2>Important information about our content</h2>
+<p>Information on this site about products, services, codes, costs and methods is general information. It is not a quote, a design, or professional advice for your project. Any work we do for you is governed by a written quote or contract, which takes priority over anything on this site.</p>
+<h2>Intellectual property</h2><p>The site and its content, including text, images, graphics, logos, software and design, are owned by us or our licensors and protected by copyright and trademark laws. You may view and print pages for your own personal or internal business use. You may not copy, republish, sell or create derivative works from our content without our written permission, except as the law allows. Third-party names and trademarks belong to their owners.</p>
+<h2>Links and third-party services</h2><p>The site may link to, or use, websites and services run by others. We do not control them and are not responsible for their content, policies or practices.</p>
+<h2>No warranty</h2><p>We work to keep the site accurate and available, but the site and its content are provided "as is" and "as available", without warranties of any kind, express or implied, including fitness for a particular purpose, accuracy and non-infringement, to the extent the law allows. We do not promise that the site will be uninterrupted, error-free or free of harmful components.</p>
+<h2>Limitation of liability</h2><p>To the extent the law allows, we and our affiliates, directors, employees and suppliers are not liable for any indirect, incidental, special, consequential or punitive damages, or for lost profits, revenue, data or business, arising from your use of, or inability to use, the site, even if we were told they were possible. Our total liability for any claim relating to the site is limited to the greater of the amount you paid us through the site in the 12 months before the claim, or CAD $100. Nothing in these terms limits rights you have under consumer protection laws that cannot be excluded.</p>
+<h2>Indemnity</h2><p>You agree to indemnify and hold us harmless from claims, losses and costs (including reasonable legal fees) arising from your misuse of the site or your breach of these terms.</p>
+<h2>Governing law</h2><p>These terms are governed by the laws of the Province of Alberta and the federal laws of Canada that apply there. You and we agree to the exclusive jurisdiction of the courts of Alberta, sitting in Edmonton, except where the law gives you the right to bring a claim where you live.</p>
+<h2>Changes and general terms</h2><p>We may change these terms by posting a new version on this page with a new effective date. Your continued use of the site after a change means you accept the new terms. If any part of these terms is found unenforceable, the rest stays in effect. Our not enforcing a term is not a waiver of it. These terms, with our Privacy Policy and any written agreement between us, are the whole agreement between you and us about the site.</p>
+<h2>Contact us</h2><p>Questions about these terms: <a href="mailto:info@customairequipment.com">info@customairequipment.com</a><br>HSMG Services &amp; Consulting Inc., Edmonton, Alberta, Canada.</p></article>
+HTML
+);

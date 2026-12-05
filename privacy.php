@@ -1,9 +1,40 @@
 <?php
 require __DIR__ . '/inc/pages.php';
-text_page(['title' => 'Privacy policy', 'description' => 'How Custom Air Equipment collects and uses information submitted through this website.', 'path' => 'privacy', 'crumbs' => [['Privacy', 'privacy']]],
-  'privacy', 'Privacy policy',
-  '<p>This policy explains what we collect through this website and how we use it.</p>
-   <h2>What we collect</h2><ul><li>Details you send in a quote, rep or contact form, including any 3D design you attach.</li><li>Your email address if you subscribe to our newsletter.</li><li>Basic server logs, such as IP address and pages requested, used for security.</li></ul>
-   <h2>How we use it</h2><p>We use your details to respond to your request, prepare quotations and send the newsletter you asked for. We do not sell your information.</p>
-   <h2>Retention and access</h2><p>To see, correct or delete the information we hold about you, email <a href="mailto:' . e(setting('email')) . '">' . e(setting('email')) . '</a>.</p>
-   <h2>Cookies</h2><p>The site uses one session cookie to protect forms. It does not use advertising cookies.</p>');
+text_page(['title' => 'Privacy Policy', 'description' => 'How Custom Air Equipment collects, uses and protects your personal information.', 'path' => 'privacy', 'crumbs' => [['Privacy Policy', 'privacy']]],
+  'Legal', 'Privacy Policy', <<<'HTML'
+
+<style>.hsm-legal{max-width:820px;margin:0 auto;padding:40px 20px 56px;line-height:1.65}.hsm-legal h1{margin:0 0 .3em}.hsm-legal h2{margin:1.8em 0 .5em;font-size:1.25em}.hsm-legal .legal-meta{opacity:.75;font-size:.95em;margin-bottom:1.5em}.hsm-legal ul{padding-left:1.3em}.hsm-legal li{margin:.3em 0}</style>
+<article class="hsm-legal">
+<p class="legal-meta">Effective December 4, 2026</p>
+<p>This policy explains how Custom Air Equipment collects, uses, shares and protects personal information when you use customairequipment.com (the "site"). The site is operated by HSMG Services &amp; Consulting Inc., based in Edmonton, Alberta, Canada ("we", "us"). We follow Alberta's <em>Personal Information Protection Act</em> (PIPA) and, where it applies, Canada's <em>Personal Information Protection and Electronic Documents Act</em> (PIPEDA).</p>
+<h2>Information we collect</h2><ul>
+<li><strong>Information you send us.</strong> When you fill in a contact, quote, sign-up or other form, we collect what you enter, such as your name, email address, phone number, company, location and the details of your message or project.</li>
+<li><strong>Account information.</strong> If you create an account, we collect your name, email address, a securely hashed password, your settings and your activity in your account (for example progress, saved items or history).</li>
+<li><strong>Information collected automatically.</strong> When you visit, our servers and analytics tools record technical details such as the pages you view, the time of your visit, the page that referred you, your browser and device type, and your IP address (used to estimate your general location and to protect the site from abuse).</li>
+<li><strong>Cookies and similar technologies.</strong> We use cookies and local storage to keep the site working (for example sessions, security tokens and language choice) and for analytics, as described below. You can block or delete cookies in your browser settings, but some features may stop working.</li></ul>
+<h2>How we use your information</h2><ul>
+<li>to run the site and provide the information and services you ask for;</li>
+<li>to answer your questions, prepare quotes and follow up on your enquiry;</li>
+<li>to create and manage your account and keep it secure;</li>
+<li>to understand how the site is used so that we can improve it;</li><li>to keep the site, our systems and our users safe, and to prevent fraud and abuse;</li><li>to meet our legal obligations.</li></ul>
+<p>We only use your information for these purposes, or for other purposes we tell you about and that you agree to. We do not sell your personal information. We only send you marketing email if you have asked for it, and you can unsubscribe at any time.</p>
+<h2>Google Analytics</h2>
+<p>We use Google Analytics 4, a web analytics service from Google LLC, to understand how visitors find and use the site, for example which pages are read most. Google Analytics uses cookies (such as <code>_ga</code>) and collects information about your visit, including pages viewed, device and browser details and your approximate location. Google does not log or store full IP addresses from Google Analytics 4. This information is processed by Google, including in the United States. You can learn more in <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>, and you can opt out with the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out browser add-on</a>.</p>
+<h2>Visit and enquiry records in our business system</h2>
+<p>The site sends basic records of visits and actions to our own business management system (ERP), which we use to run our companies. These records include the pages visited, the referring page or campaign, a random visitor identifier stored in your browser, your browser type and approximate location, and, when you submit a form, sign up, the details you provided so that our team can follow up. Only our authorized staff can use this system. We use it to answer enquiries, manage customer relationships, and measure how our websites perform. We do not sell these records or share them with advertisers.</p>
+<h2>Who we share information with</h2><p>We share personal information only with:</p><ul>
+<li>companies in the HSM group that help us answer your enquiry or deliver the service you asked for;</li>
+<li>service providers that work on our behalf, such as Amazon Web Services (hosting, storage, backups and email), Google (analytics), under contracts that require them to protect it and use it only for our purposes;</li>
+<li>authorities or others when the law requires it, or when it is needed to protect the rights, property or safety of our users, the public or us;</li><li>a buyer or successor if all or part of our business is sold or reorganized, subject to this policy.</li></ul>
+<h2>Storage outside Canada</h2><p>Our websites, business system and backups are hosted by Amazon Web Services in the United States (Oregon region), and some of our service providers, such as Google, process information in the United States or other countries. While it is outside Canada, your information is subject to the laws of those countries, and authorities there may be able to access it. You can contact us at the address below with questions about how our service providers outside Canada handle personal information.</p>
+<h2>How long we keep information</h2><p>We keep personal information only as long as we need it for the purposes above, or as long as the law requires (for example, tax and accounting records are kept for at least six years). All of our data, including databases, is backed up regularly, and backup copies are deleted on a rolling schedule. When information is no longer needed, we delete it or make it anonymous.</p>
+<h2>How we protect information</h2><p>We use reasonable security safeguards for the sensitivity of the information, including encrypted connections (HTTPS), access controls, hashed passwords, encrypted storage and backups, and limiting access to staff who need it. No system is completely secure, so we cannot guarantee absolute security. If a breach creates a real risk of significant harm, we will notify you and the regulator as the law requires.</p>
+<h2>Your choices and rights</h2><p>You can ask to see the personal information we hold about you, ask us to correct it, or withdraw your consent to how we use it (subject to legal or contractual limits). You can also update or delete much of your account information yourself, or ask us to close your account. To make a request, email <a href="mailto:info@customairequipment.com">info@customairequipment.com</a>. We will reply within 45 days, as PIPA requires, and may need to confirm your identity first.</p>
+<p>If you are not satisfied with our answer, you may contact the <a href="https://oipc.ab.ca" target="_blank" rel="noopener">Office of the Information and Privacy Commissioner of Alberta</a> or the <a href="https://www.priv.gc.ca" target="_blank" rel="noopener">Office of the Privacy Commissioner of Canada</a>.</p>
+<h2>Children</h2><p>The site is not directed at children under 13, and we do not knowingly collect their personal information. If you believe a child has given us personal information, contact us and we will delete it.</p>
+<h2>Links to other sites</h2><p>The site may link to websites we do not control. Their own privacy policies apply when you visit them.</p>
+<h2>Changes to this policy</h2><p>We may update this policy from time to time. We will post the new version on this page with a new effective date, and if a change is significant we will make reasonable efforts to tell you.</p>
+<h2>Contact us</h2><p>Questions or requests about privacy: <a href="mailto:info@customairequipment.com">info@customairequipment.com</a><br>Privacy Officer, HSMG Services &amp; Consulting Inc., Edmonton, Alberta, Canada.</p>
+<p>See also our <a href="terms">Terms of Use</a>.</p></article>
+HTML
+);
