@@ -24,6 +24,7 @@ function page_head(array $m): void
         'name' => $company,
         'url' => setting('site_url'),
         'telephone' => setting('phone'),
+        'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'telephone' => setting('phone'), 'hoursAvailable' => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
         'email' => setting('email'),
         'parentOrganization' => ['@type' => 'Organization', 'name' => 'HSM'],
     ]];

@@ -24,7 +24,7 @@ $v = fn($k) => e($old[$k] ?? '');
         <div><dt>Applications, parts and service</dt><dd><a href="<?= e(tel_href(setting('phone'))) ?>"><?= e(setting('phone')) ?></a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:<?= e(setting('email')) ?>"><?= e(setting('email')) ?></a></dd></div>
         <?php if (setting('address') !== ''): ?><div><dt>Plant and offices</dt><dd><?= e(setting('address')) ?></dd></div><?php endif; ?>
-        <div><dt>Office hours</dt><dd><?= e(setting('hours')) ?></dd></div>
+        <div><dt>Hours</dt><dd><?= e(setting('hours')) ?></dd></div>
       </dl>
       <p class="muted" style="margin-top:20px">Prefer to start with a model? <a href="<?= e(url('design')) ?>">Design your unit in 3D</a> and it will be attached to your request.</p>
     </div>
