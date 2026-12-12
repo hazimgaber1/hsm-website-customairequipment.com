@@ -405,7 +405,7 @@ def back(c):
     brand(c, M + 22, 0.7 * inch + ch - 20, dark=False)
     c.setFillColor(INK3); c.setFont("Helvetica", 9.2)
     c.drawString(M + 22, 0.7 * inch + 0.72 * inch, S["tagline"])
-    c.drawString(M + 22, 0.7 * inch + 0.5 * inch, S["hours"])
+    c.drawString(M + 22, 0.7 * inch + 0.5 * inch, "Phones answered 24 hours a day, 7 days a week.")
     if S.get("address"):
         c.drawString(M + 22, 0.7 * inch + 0.28 * inch, S["address"])
     x = M + 4.15 * inch
