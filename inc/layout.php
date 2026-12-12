@@ -24,6 +24,7 @@ function page_head(array $m): void
         'name' => $company,
         'url' => setting('site_url'),
         'telephone' => setting('phone'),
+        'contactPoint' => ['@type' => 'ContactPoint', 'contactType' => 'customer service', 'telephone' => setting('phone'), 'hoursAvailable' => ['@type' => 'OpeningHoursSpecification', 'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], 'opens' => '00:00', 'closes' => '23:59']],
         'email' => setting('email'),
         'parentOrganization' => ['@type' => 'Organization', 'name' => 'HSM'],
     ]];
@@ -235,13 +236,15 @@ function page_foot(bool $cta = true): void
   <div class="wrap foot-legal">
     <p>© <?= date('Y') ?> <?= e($company) ?>, <?= e(lcfirst(setting('parent_line'))) ?>. Specifications are subject to change without notice.</p>
     <ul>
-      <li><a href="<?= e(url('privacy')) ?>">Privacy</a></li>
-      <li><a href="<?= e(url('terms')) ?>">Terms of sale</a></li>
+      <li><a href="/blog">Blog</a></li>
+      <li><a href="<?= e(url('privacy')) ?>">Privacy policy</a></li>
+      <li><a href="<?= e(url('terms')) ?>">Terms of use</a></li>
       <li><a href="<?= e(url('accessibility')) ?>">Accessibility</a></li>
       <li><a href="<?= e(url('sitemap.xml')) ?>">Sitemap</a></li>
     </ul>
   </div>
 </footer>
+<script src="<?= e(asset('js/hsm-lightbox.js')) ?>" defer></script>
 <script src="<?= e(asset('js/site.js')) ?>" defer></script>
 </body>
 </html>
