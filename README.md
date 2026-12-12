@@ -12,6 +12,7 @@ Plain PHP with no framework and no build step. Every page is its own `.php` file
 - **Quote form:** `contact.php` posts to `quote-submit.php`, which saves the request (with any 3D design) and emails it to the quote address set in the admin panel.
 - **Admin panel:** `/admin`, for quotes (status, notes, CSV export), newsletter subscribers, site settings (phone, emails, address, announcement bar) and admin accounts.
 - **PDFs:** `assets/pdf/` holds the product overview, four data sheets, a guide specification and a submittal checklist. Rebuild them with `python3 tools/make-pdfs.py` (needs `reportlab`) after changing `inc/catalog.php`.
+- **Brochure:** `assets/pdf/custom-air-equipment-brochure.pdf`, eight full-color pages. Rebuild with `python3 tools/make-brochure.py`. Its images are renders from the 3D designer in `assets/img/brochure/` (re-render with `node tools/render-brochure-images.js` while the local server runs); site photos saved by `tools/fetch-images.php` replace the renders automatically.
 - **SEO:** a title, description, canonical URL and Open Graph tags on every page; JSON-LD for the organization, breadcrumbs, products, articles and FAQs; `/sitemap.xml` built from the page files; `robots.txt`.
 
 ## Hosting

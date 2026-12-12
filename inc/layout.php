@@ -106,6 +106,7 @@ function page_head(array $m): void
           <div class="sub"><ul>
             <li><a href="<?= e(url('guides')) ?>"><b>Engineering guides</b><span>Library</span></a></li>
             <li><a href="<?= e(url('resources')) ?>"><b>Literature and PDFs</b><span>Downloads</span></a></li>
+            <li><a href="<?= e(url('assets/pdf/custom-air-equipment-brochure.pdf')) ?>" download><b>Product brochure</b><span>8-page PDF</span></a></li>
             <li><a href="<?= e(url('savings-calculator')) ?>"><b>Fan array savings calculator</b><span>Tool</span></a></li>
             <li><a href="<?= e(url('factory-testing')) ?>"><b>Factory and testing</b></a></li>
             <li><a href="<?= e(url('gallery')) ?>"><b>Photo gallery</b></a></li>
@@ -211,6 +212,7 @@ function page_foot(bool $cta = true): void
       <ul>
         <li><a href="<?= e(url('guides')) ?>">Engineering guides</a></li>
         <li><a href="<?= e(url('resources')) ?>">Literature and PDFs</a></li>
+        <li><a href="<?= e(url('assets/pdf/custom-air-equipment-brochure.pdf')) ?>" download>Product brochure (PDF)</a></li>
         <li><a href="<?= e(url('savings-calculator')) ?>">Savings calculator</a></li>
         <li><a href="<?= e(url('factory-testing')) ?>">Factory and testing</a></li>
         <li><a href="<?= e(url('gallery')) ?>">Photo gallery</a></li>

@@ -84,6 +84,7 @@ const MARKETS = [
 ];
 
 const PDF_LIBRARY = [
+    ['custom-air-equipment-brochure.pdf', 'Product brochure', 'Eight full-color pages: every product line, quick-ship models, markets and factory testing.'],
     ['custom-air-equipment-product-overview.pdf', 'Product overview', 'All four product lines on two pages.'],
     ['custom-air-equipment-series-ah-data-sheet.pdf', 'Series AH data sheet', 'Custom air handling units.'],
     ['custom-air-equipment-series-fa-data-sheet.pdf', 'Series FA data sheet', 'Fan arrays.'],

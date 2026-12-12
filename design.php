@@ -79,6 +79,7 @@ page_head([
 .dz-stage{position:relative;background:linear-gradient(#E9EEE8,#DDE5DD);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;height:max(560px,calc(var(--dz-h) - 120px))}
 .dz-canvas{position:absolute;inset:0;cursor:grab;touch-action:none}
 .dz-canvas:active{cursor:grabbing}
+.dz-canvas canvas{display:block;width:100%!important;height:100%!important}
 .dz-overlay{position:absolute;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;pointer-events:none}
 .dz-overlay > *{pointer-events:auto}
 .dz-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
