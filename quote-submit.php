@@ -44,6 +44,13 @@ $held = $answered ? $text >= SPAM_HOLD : post('check', 10) !== '' || $text + spa
 $row = [date('c'), $held ? 'spam' : 'new', $held ? 1 : 0, $in['name'], $in['company'], $in['email'], $in['phone'], $in['role'], $in['project_type'],
     $in['location'], (int) $in['cfm'] ?: null, $in['timeline'], $in['details'], $design ?: null, $in['source_page'], $ip];
 
+if ($held && !$answered && empty($_SESSION['check']['held']) && spam_flooding($ip)) {
+    spam_ask(0); // not saved; a right answer saves and sends it
+    $_SESSION['quote_error'] = 'One quick check before we send this: please answer the question above the Send button.';
+    $_SESSION['quote_old'] = $in;
+    redirect(url('contact') . '#quote-form');
+}
+
 $id = (int) ($_SESSION['check']['held'] ?? 0);
 $again = $id ? db()->prepare('UPDATE quotes SET created_at = ?, status = ?, held = ?, name = ?, company = ?, email = ?, phone = ?, role = ?, project_type = ?,
     location = ?, cfm = ?, timeline = ?, details = ?, design_json = ?, source_page = ?, ip = ? WHERE id = ? AND held = 1') : null;
