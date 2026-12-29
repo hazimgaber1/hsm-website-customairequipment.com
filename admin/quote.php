@@ -13,6 +13,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $st = isset(QUOTE_STATUSES[$_POST['status'] ?? '']) ? $_POST['status'] : $q['status'];
     db()->prepare('UPDATE quotes SET status = ?, notes = ? WHERE id = ?')->execute([$st, post('notes', 10000), $id]);
+    if ($q['held'] && $st !== 'spam') {
+        db()->prepare('UPDATE quotes SET held = 0 WHERE id = ?')->execute([$id]);
+        quote_deliver($id);
+        flash('Released. The request was emailed and sent to the ERP.');
+        redirect(url('admin/quote?id=' . $id));
+    }
     flash('Saved.');
     redirect(url('admin/quote?id=' . $id));
 }
@@ -21,6 +27,7 @@ admin_head('Request #' . $id, $u);
 $rows = ['Received' => date('M j, Y g:i a', strtotime($q['created_at'])), 'Name' => $q['name'], 'Company' => $q['company'], 'Email' => $q['email'], 'Phone' => $q['phone'],
     'Role' => $q['role'], 'Project type' => $q['project_type'], 'Location' => $q['location'], 'Airflow' => $q['cfm'] ? number_format((int) $q['cfm']) . ' CFM' : '', 'Timeline' => $q['timeline'], 'Sent from' => $q['source_page']];
 ?>
+<?php if ($q['held']): ?><p class="alert">This was held as spam, so nobody was emailed and it isn't in the ERP. If it's a real enquiry, change the status and save to send it on.</p><?php endif; ?>
 <div class="a-grid">
   <section class="form-panel">
     <dl class="specs"><?php foreach ($rows as $k => $v): if ($v === '' || $v === null) continue; ?><div><dt><?= e($k) ?></dt><dd><?php

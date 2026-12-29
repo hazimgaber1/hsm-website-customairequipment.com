@@ -189,7 +189,7 @@ function page_foot(bool $cta = true): void
         <label for="nl-email">Engineering notes, once a month</label>
         <div class="nl-row">
           <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com">
-          <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <?= spam_fields() ?>
           <?= csrf_field() ?>
           <button class="btn btn-primary" type="submit">Subscribe</button>
         </div>
