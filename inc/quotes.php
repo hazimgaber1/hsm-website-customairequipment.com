@@ -28,7 +28,7 @@ function quote_deliver(int $id): void
     $lines[] = '';
     $lines[] = 'Open in the admin panel: ' . abs_url('admin/quote?id=' . $id);
     send_mail(setting('quote_email'), 'Quote request #' . $id . ' from ' . $q['name'], implode("\n", $lines), $q['email']);
-    send_mail($q['email'], 'We received your request', "Hi {$q['name']},\n\nThanks for contacting " . setting('company_name') . ". An application engineer will call you within one business day.\n\nYour reference number is #$id.\n\n" . setting('company_name') . "\n" . setting('phone'));
+    send_mail($q['email'], 'We received your request', (spam_plain_name($q['name']) ? "Hi {$q['name']}" : 'Hello') . ",\n\nThanks for contacting " . setting('company_name') . ". An application engineer will call you within one business day.\n\nYour reference number is #$id.\n\n" . setting('company_name') . "\n" . setting('phone'));
 
     // Copy to the HSM ERP CRM as a lead (the email above stays the main notification).
     $extra = [];
