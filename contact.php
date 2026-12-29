@@ -26,6 +26,7 @@ $v = fn($k) => e($old[$k] ?? '');
         <?php if (setting('address') !== ''): ?><div><dt>Plant and offices</dt><dd><?= e(setting('address')) ?></dd></div><?php endif; ?>
         <div><dt>Hours</dt><dd><?= e(setting('hours')) ?></dd></div>
       </dl>
+      <p class="muted" style="margin-top:20px">Looking for work? Send your resume on <a href="https://hiredright.org/hsm/?from=customairequipment.com">hiredright.org</a>, our jobs site. Suppliers and subcontractors can <a href="https://one.hsmglobal.ca/vendors/apply">sign up as a vendor</a>.</p>
       <p class="muted" style="margin-top:20px">Prefer to start with a model? <a href="<?= e(url('design')) ?>">Design your unit in 3D</a> and it will be attached to your request.</p>
     </div>
     <div class="form-panel">
