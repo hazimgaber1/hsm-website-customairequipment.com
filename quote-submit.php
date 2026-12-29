@@ -36,44 +36,33 @@ if ($error) {
     redirect(url('contact'));
 }
 
-$stmt = db()->prepare('INSERT INTO quotes (created_at, name, company, email, phone, role, project_type, location, cfm, timeline, details, design_json, source_page, ip)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-$stmt->execute([date('c'), $in['name'], $in['company'], $in['email'], $in['phone'], $in['role'], $in['project_type'],
-    $in['location'], (int) $in['cfm'] ?: null, $in['timeline'], $in['details'], $design ?: null, $in['source_page'], $_SERVER['REMOTE_ADDR'] ?? '']);
-$id = (int) db()->lastInsertId();
+// Spam checks (inc/spam.php). A held request is saved but not sent on until the visitor answers one easy question.
+$ip = $_SERVER['REMOTE_ADDR'] ?? '';
+$answered = spam_answer_ok();
+$text = spam_text_score($in);
+$held = $answered ? $text >= SPAM_HOLD : post('check', 10) !== '' || $text + spam_sender_score() + spam_repeat_score($in, $ip) >= SPAM_ASK;
+$row = [date('c'), $held ? 'spam' : 'new', $held ? 1 : 0, $in['name'], $in['company'], $in['email'], $in['phone'], $in['role'], $in['project_type'],
+    $in['location'], (int) $in['cfm'] ?: null, $in['timeline'], $in['details'], $design ?: null, $in['source_page'], $ip];
+
+$id = (int) ($_SESSION['check']['held'] ?? 0);
+$again = $id ? db()->prepare('UPDATE quotes SET created_at = ?, status = ?, held = ?, name = ?, company = ?, email = ?, phone = ?, role = ?, project_type = ?,
+    location = ?, cfm = ?, timeline = ?, details = ?, design_json = ?, source_page = ?, ip = ? WHERE id = ? AND held = 1') : null;
+if (!$again || !$again->execute([...$row, $id]) || $again->rowCount() === 0) {
+    db()->prepare('INSERT INTO quotes (created_at, status, held, name, company, email, phone, role, project_type, location, cfm, timeline, details, design_json, source_page, ip)
+        VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')->execute($row);
+    $id = (int) db()->lastInsertId();
+}
+unset($_SESSION['check']);
+
+if ($held && !$answered) {
+    spam_ask($id);
+    $_SESSION['quote_error'] = 'One quick check before we send this: please answer the question above the Send button.';
+    $_SESSION['quote_old'] = $in;
+    redirect(url('contact') . '#quote-form');
+}
 $_SESSION['last_quote'] = time();
-
-$lines = ["New quote request #$id", ''];
-foreach ($in as $k => $val) {
-    if ($val !== '' && $k !== 'source_page') {
-        $lines[] = ucfirst(str_replace('_', ' ', $k)) . ': ' . $val;
-    }
+if (!$held) {
+    quote_deliver($id);
 }
-if ($design) {
-    $d = json_decode($design, true);
-    $lines[] = '';
-    $lines[] = '3D design: ' . ($d['summary'] ?? '');
-    foreach ($d['sections'] ?? [] as $i => $s) {
-        $lines[] = '  ' . ($i + 1) . '. ' . $s;
-    }
-}
-$lines[] = '';
-$lines[] = 'Open in the admin panel: ' . abs_url('admin/quote?id=' . $id);
-send_mail(setting('quote_email'), 'Quote request #' . $id . ' from ' . $in['name'], implode("\n", $lines), $in['email']);
-send_mail($in['email'], 'We received your request', "Hi {$in['name']},\n\nThanks for contacting " . setting('company_name') . ". An application engineer will call you within one business day.\n\nYour reference number is #$id.\n\n" . setting('company_name') . "\n" . setting('phone'));
-
-// Copy to the HSM ERP CRM as a lead (the email above stays the main notification).
-$extra = [];
-foreach (['company', 'role', 'project_type', 'location', 'cfm', 'timeline'] as $k) {
-    if ($in[$k] !== '') {
-        $extra[] = ucfirst(str_replace('_', ' ', $k)) . ': ' . $in[$k];
-    }
-}
-if ($design) {
-    $extra[] = '3D design: ' . (json_decode($design, true)['summary'] ?? 'attached in the admin panel');
-}
-$extra[] = 'Quote #' . $id . ': ' . abs_url('admin/quote?id=' . $id);
-erp_track(['type' => 'lead', 'label' => 'Quote request', 'name' => $in['name'], 'email' => $in['email'], 'phone' => $in['phone'],
-    'message' => implode("\n", $extra) . ($in['details'] !== '' ? "\n\n" . $in['details'] : ''), 'path' => '/' . ltrim($in['source_page'] ?: 'contact', '/')]);
 
 redirect(url('thank-you'));

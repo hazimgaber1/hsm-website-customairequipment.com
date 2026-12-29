@@ -9,7 +9,7 @@ page_head(['title' => 'Find a rep', 'description' => 'Find the Custom Air Equipm
   <p class="muted" style="margin-top:18px">Interested in representing us? Use the form and choose "Manufacturer's rep" as your role.</p></div>
   <form class="form-panel form" method="post" action="<?= e(url('quote-submit')) ?>">
     <?= csrf_field() ?><input type="hidden" name="source_page" value="find-a-rep"><input type="hidden" name="project_type" value="Rep enquiry">
-    <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <?= spam_fields() ?>
     <div class="f-grid">
       <div class="field"><label for="r-name">Name</label><input id="r-name" name="name" required autocomplete="name"></div>
       <div class="field"><label for="r-email">Email</label><input id="r-email" name="email" type="email" required autocomplete="email"></div>

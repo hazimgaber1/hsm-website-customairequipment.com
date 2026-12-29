@@ -28,8 +28,19 @@ function db(): PDO
         design_json TEXT,
         source_page TEXT,
         notes TEXT,
-        ip TEXT
+        ip TEXT,
+        held INTEGER NOT NULL DEFAULT 0
     )');
+    // held = 1: stopped as spam and never sent on. Added Dec 2026, so older databases need the column.
+    if (!in_array('held', array_column($pdo->query('PRAGMA table_info(quotes)')->fetchAll(), 'name'), true)) {
+        try {
+            $pdo->exec('ALTER TABLE quotes ADD COLUMN held INTEGER NOT NULL DEFAULT 0');
+        } catch (PDOException $e) {
+            if (!str_contains($e->getMessage(), 'duplicate column')) { // another request added it first
+                throw $e;
+            }
+        }
+    }
     $pdo->exec('CREATE TABLE IF NOT EXISTS subscribers (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         created_at TEXT NOT NULL,

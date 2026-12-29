@@ -9,6 +9,7 @@ page_head([
 $err = $_SESSION['quote_error'] ?? '';
 $old = $_SESSION['quote_old'] ?? [];
 unset($_SESSION['quote_error'], $_SESSION['quote_old']);
+$check = $old ? ($_SESSION['check']['q'] ?? '') : '';
 $types = array_merge(array_column(PRODUCTS, 'name'), ['Not sure yet']);
 $pre = $old['project_type'] ?? ($_GET['type'] ?? '');
 $v = fn($k) => e($old[$k] ?? '');
@@ -39,7 +40,7 @@ $v = fn($k) => e($old[$k] ?? '');
         <?= csrf_field() ?>
         <input type="hidden" name="design_json" id="design_json" value="">
         <input type="hidden" name="source_page" value="contact">
-        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <?= spam_fields() ?>
         <div class="f-grid">
           <div class="field"><label for="f-name">Name <span class="req">(required)</span></label><input id="f-name" name="name" required autocomplete="name" value="<?= $v('name') ?>"></div>
           <div class="field"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" value="<?= $v('company') ?>"></div>
@@ -54,6 +55,7 @@ $v = fn($k) => e($old[$k] ?? '');
           <div class="field full"><label for="f-when">When do you need equipment on site?</label>
             <select id="f-when" name="timeline"><?php foreach (['Within 12 weeks', 'In 3 to 6 months', 'In 6 months or more', 'Budget pricing only'] as $t): ?><option<?= ($old['timeline'] ?? 'In 3 to 6 months') === $t ? ' selected' : '' ?>><?= e($t) ?></option><?php endforeach; ?></select></div>
           <div class="field full"><label for="f-details">Project details</label><textarea id="f-details" name="details" rows="6" placeholder="Building type, design conditions, access limits, the unit you're replacing…"><?= $v('details') ?></textarea></div>
+          <?php if ($check !== ''): ?><div class="field full"><label for="f-check"><?= e($check) ?> <span class="req">(required)</span></label><input id="f-check" name="check" required inputmode="numeric" autocomplete="off" maxlength="3" style="max-width:120px" autofocus></div><?php endif; ?>
         </div>
         <div><button class="btn btn-primary btn-lg" type="submit">Send request</button></div>
         <p class="muted" style="font-size:.9rem">We use your details only to respond to this request. See our <a href="<?= e(url('privacy')) ?>">privacy policy</a>.</p>

@@ -38,6 +38,14 @@
     }
   });
 
+  // Forms: mark a form as used by a person the first time they touch it (checked in inc/spam.php).
+  Array.prototype.forEach.call(document.querySelectorAll("form"), function (f) {
+    var ft = f.querySelector('input[name="ft"]'), fk = f.querySelector('input[name="fk"]');
+    if (!ft || !fk) return;
+    function used() { fk.value = (ft.value.split(".")[1] || "").split("").reverse().join(""); }
+    ["input", "change", "focusin", "pointerdown", "keydown"].forEach(function (ev) { f.addEventListener(ev, used, { once: true }); });
+  });
+
   // Guide library filter
   var q = document.getElementById("guide-q");
   if (q) {

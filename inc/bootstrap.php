@@ -16,5 +16,7 @@ if (session_status() === PHP_SESSION_NONE && PHP_SAPI !== 'cli') {
 require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/spam.php';
+require_once __DIR__ . '/quotes.php';
 require_once __DIR__ . '/catalog.php';
 require_once __DIR__ . '/layout.php';
