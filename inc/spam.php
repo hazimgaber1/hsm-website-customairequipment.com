@@ -10,7 +10,7 @@ const SPAM_ASK = 2;             // points at which we ask the question
 const SPAM_HOLD = 3;            // points from the text alone at which it is held even after a right answer
 const SPAM_MIN_SECONDS = 3;     // nobody fills in the form faster than this
 const SPAM_MAX_PER_HOUR = 5;    // requests from one address in an hour
-const SPAM_KEEP_PER_HOUR = 20;  // held requests saved from one address in an hour; past that we only ask the question
+const SPAM_KEEP_PER_DAY = 20;  // held requests saved from one address in a day; past that we only ask the question
 
 /** Hidden fields for a public form: the honeypot, a signed time stamp, and a box that site.js fills in once a person uses the form. */
 function spam_fields(): string
@@ -87,12 +87,12 @@ function spam_plain_name(string $name): bool
     return mb_strlen($name) <= 60 && !preg_match('~[!?:]|//|www\.|\d{4,}~i', $name);
 }
 
-/** True when this address already filled the held list this hour, so a flood can't bury real people in it. */
+/** True when this address already filled its share of the held list today, so a flood can't bury real people in it. */
 function spam_flooding(string $ip): bool
 {
     $s = db()->prepare('SELECT COUNT(*) FROM quotes WHERE ip = ? AND held = 1 AND created_at >= ?');
-    $s->execute([$ip, date('c', time() - 3600)]);
-    return (int) $s->fetchColumn() >= SPAM_KEEP_PER_HOUR;
+    $s->execute([$ip, date('c', time() - 86400)]);
+    return (int) $s->fetchColumn() >= SPAM_KEEP_PER_DAY;
 }
 
 /** Points for repeats: many requests from one address, or the same text already sent under other emails. */
