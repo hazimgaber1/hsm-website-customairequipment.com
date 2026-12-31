@@ -234,7 +234,7 @@ function page_foot(bool $cta = true): void
     </div>
   </div>
   <div class="wrap foot-legal">
-    <p>© <?= date('Y') ?> <?= e($company) ?>, <?= e(lcfirst(setting('parent_line'))) ?>. Specifications are subject to change without notice.</p>
+    <p>Copyright © 2013–<?= date('Y') ?> <?= e($company) ?>, <?= e(lcfirst(setting('parent_line'))) ?>. Specifications are subject to change without notice.</p>
     <ul>
       <li><a href="/blog">Blog</a></li>
       <li><a href="<?= e(url('privacy')) ?>">Privacy policy</a></li>
